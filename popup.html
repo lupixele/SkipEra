@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-f5-accent="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SkipEra</title>
+  <link rel="stylesheet" href="vendor/framework5/framework5.min.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="vendor/framework5/framework5.min.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body class="f5-page" data-f5-bg="halftone">
+  <div class="f5-container se-container">
+    <main id="main" class="f5-stack f5-gap-3">
+
+      <!-- View 1: Control -->
+      <section class="se-view f5-stack f5-gap-3" id="view-control" aria-label="Course runner">
+        <div class="se-title-row">
+          <div class="se-title-block">
+            <p class="f5-eyebrow">SkipEra · Coursera</p>
+            <h1 class="f5-h2">Course runner</h1>
+          </div>
+          <span class="f5-badge" id="statusBadge">Checking</span>
+        </div>
+
+        <section class="f5-widget se-widget-compact">
+          <header class="f5-widget__head">
+            <h2 class="f5-widget__title">
+              Runner
+              <span class="f5-widget__subtitle" id="tabSubtitle">Checking active tab…</span>
+            </h2>
+            <div class="f5-widget__actions">
+              <button type="button" class="f5-btn f5-btn--ghost f5-btn--icon f5-btn--sm" id="refreshBtn" aria-label="Refresh tab status" data-f5-tooltip="Refresh">
+                <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">refresh</span></span>
+              </button>
+            </div>
+          </header>
+          <div class="f5-widget__body se-widget-body-compact f5-stack f5-gap-3">
+            <p class="se-status-line" id="statusText">Checking the current browser tab.</p>
+
+            <div id="progressWrap" hidden>
+              <div class="f5-progress f5-progress--indeterminate f5-progress--sm" role="progressbar" aria-label="Runner active">
+                <div class="f5-progress__fill"></div>
+              </div>
+            </div>
+
+            <div class="f5-alert f5-alert--warning" role="status" id="tabAlert" hidden>
+              <span class="f5-alert__icon"><span class="f5-icon" aria-hidden="true">warning</span></span>
+              <div class="f5-alert__body">
+                <strong class="f5-alert__title" id="tabAlertTitle">Open a Coursera tab</strong>
+                <p class="f5-alert__text" id="tabAlertText">Navigate to a course video or reading to start.</p>
+              </div>
+            </div>
+
+            <div class="se-action-row">
+              <button type="button" class="f5-btn f5-btn--primary f5-btn--block" id="primaryBtn">
+                <span class="f5-btn__icon"><span class="f5-icon" id="primaryIcon" aria-hidden="true">play_arrow</span></span>
+                <span class="f5-btn__label" id="primaryLabel">Auto-Complete Course</span>
+              </button>
+              <button type="button" class="f5-btn f5-btn--block" id="secondaryBtn" hidden>
+                <span class="f5-btn__icon"><span class="f5-icon" id="secondaryIcon" aria-hidden="true">open_in_new</span></span>
+                <span class="f5-btn__label" id="secondaryLabel">Open Coursera</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="f5-widget se-widget-compact" id="sessionWidget">
+          <header class="f5-widget__head">
+            <h2 class="f5-widget__title">This session</h2>
+          </header>
+          <div class="f5-widget__body se-widget-body-compact">
+            <div class="se-stats-grid">
+              <div class="f5-stat f5-stat--sm se-stat-cell">
+                <span class="f5-stat__label">Videos</span>
+                <span class="f5-stat__value f5-num" id="statVideos">0</span>
+              </div>
+              <div class="f5-stat f5-stat--sm se-stat-cell">
+                <span class="f5-stat__label">Marked</span>
+                <span class="f5-stat__value f5-num" id="statMarked">0</span>
+              </div>
+              <div class="f5-stat f5-stat--sm se-stat-cell">
+                <span class="f5-stat__label">Next</span>
+                <span class="f5-stat__value f5-num" id="statNext">0</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- View 2: Activity -->
+      <section class="se-view f5-stack f5-gap-3" id="view-activity" aria-label="Session activity" hidden>
+        <div class="se-title-row">
+          <div class="se-title-block">
+            <p class="f5-eyebrow">Session log</p>
+            <h1 class="f5-h2">Activity</h1>
+          </div>
+          <button type="button" class="f5-btn f5-btn--ghost f5-btn--sm" id="clearLogBtn" disabled>
+            <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">delete</span></span>
+            <span class="f5-btn__label">Clear</span>
+          </button>
+        </div>
+
+        <section class="f5-widget">
+          <div class="f5-widget__body se-widget-body-compact">
+            <div class="se-empty-wrap" id="activityEmpty">
+              <div class="f5-errorstate f5-errorstate--empty f5-errorstate--sm">
+                <span class="f5-errorstate__icon" aria-hidden="true"><span class="f5-icon">history</span></span>
+                <strong class="f5-errorstate__title">No activity yet</strong>
+                <span class="f5-errorstate__text">Actions appear here while SkipEra runs on a course.</span>
+                <div class="f5-errorstate__actions">
+                  <button type="button" class="f5-btn f5-btn--primary f5-btn--sm" id="goRunnerBtn">
+                    <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">play_arrow</span></span>
+                    <span class="f5-btn__label">Go to runner</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <ul class="f5-list f5-list--inset f5-list--bleed se-log-list" id="activityList" hidden></ul>
+          </div>
+        </section>
+      </section>
+
+      <!-- View 3: Settings -->
+      <section class="se-view f5-stack f5-gap-3" id="view-settings" aria-label="Settings" hidden>
+        <div class="se-title-row">
+          <div class="se-title-block">
+            <p class="f5-eyebrow">Preferences</p>
+            <h1 class="f5-h2">Settings</h1>
+          </div>
+        </div>
+
+        <form id="settings-form" class="f5-stack f5-gap-3">
+          <section class="f5-widget se-widget-compact">
+            <header class="f5-widget__head">
+              <h2 class="f5-widget__title">Automation</h2>
+            </header>
+            <div class="f5-widget__body se-widget-body-compact se-choice-list">
+              <label class="f5-choice f5-choice--between">
+                <span class="f5-choice__text">
+                  Skip videos
+                  <span class="f5-choice__hint">Mute and seek to 0.5s before end</span>
+                </span>
+                <input class="f5-switch" id="optSkipVideos" name="skipVideos" type="checkbox" role="switch" checked>
+              </label>
+              <label class="f5-choice f5-choice--between">
+                <span class="f5-choice__text">
+                  Mark readings
+                  <span class="f5-choice__hint">Scroll down and click Mark as completed</span>
+                </span>
+                <input class="f5-switch" id="optMarkReadings" name="markReadings" type="checkbox" role="switch" checked>
+              </label>
+              <label class="f5-choice f5-choice--between">
+                <span class="f5-choice__text">
+                  Auto-advance
+                  <span class="f5-choice__hint">Click Next item after settling delay</span>
+                </span>
+                <input class="f5-switch" id="optAutoAdvance" name="autoAdvance" type="checkbox" role="switch" checked>
+              </label>
+            </div>
+          </section>
+
+          <section class="f5-widget se-widget-compact">
+            <header class="f5-widget__head">
+              <h2 class="f5-widget__title">Timing</h2>
+            </header>
+            <div class="f5-widget__body se-widget-body-compact f5-stack f5-gap-4">
+              <div class="f5-field">
+                <label class="f5-label" for="optSettleDelay" id="settleLabel">Settle delay</label>
+                <div class="f5-slider f5-slider--sm" data-f5-suffix="s">
+                  <input class="f5-slider__input" id="optSettleDelay" name="settleDelay" type="range" min="1" max="15" value="4" aria-labelledby="settleLabel">
+                  <span class="f5-slider__fill" aria-hidden="true"></span>
+                  <span class="f5-slider__thumb" aria-hidden="true"><span class="f5-slider__value">4s</span></span>
+                </div>
+                <p class="f5-hint">Wait before clicking Next so Coursera saves progress.</p>
+              </div>
+
+              <div class="f5-field">
+                <label class="f5-label" for="optNextDelay" id="nextLabel">Next-item delay</label>
+                <div class="f5-slider f5-slider--sm" data-f5-suffix="s">
+                  <input class="f5-slider__input" id="optNextDelay" name="nextDelay" type="range" min="2" max="20" value="5" aria-labelledby="nextLabel">
+                  <span class="f5-slider__fill" aria-hidden="true"></span>
+                  <span class="f5-slider__thumb" aria-hidden="true"><span class="f5-slider__value">5s</span></span>
+                </div>
+                <p class="f5-hint">Wait after clicking Next before processing the new item.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="f5-widget se-widget-compact">
+            <header class="f5-widget__head">
+              <h2 class="f5-widget__title">Accent</h2>
+            </header>
+            <div class="f5-widget__body se-widget-body-compact">
+              <fieldset class="f5-segmented f5-segmented--sm se-accent-group" aria-label="Accent color">
+                <label class="f5-segmented__item" data-f5-tooltip="Orange">
+                  <input type="radio" name="accent" value="orange" aria-label="Orange" checked>
+                  <span class="se-swatch se-swatch--orange" aria-hidden="true"></span>
+                </label>
+                <label class="f5-segmented__item" data-f5-tooltip="Lime">
+                  <input type="radio" name="accent" value="lime" aria-label="Lime">
+                  <span class="se-swatch se-swatch--lime" aria-hidden="true"></span>
+                </label>
+                <label class="f5-segmented__item" data-f5-tooltip="Blue">
+                  <input type="radio" name="accent" value="blue" aria-label="Blue">
+                  <span class="se-swatch se-swatch--blue" aria-hidden="true"></span>
+                </label>
+                <label class="f5-segmented__item" data-f5-tooltip="Pink">
+                  <input type="radio" name="accent" value="pink" aria-label="Pink">
+                  <span class="se-swatch se-swatch--pink" aria-hidden="true"></span>
+                </label>
+                <label class="f5-segmented__item" data-f5-tooltip="Yellow">
+                  <input type="radio" name="accent" value="yellow" aria-label="Yellow">
+                  <span class="se-swatch se-swatch--yellow" aria-hidden="true"></span>
+                </label>
+              </fieldset>
+            </div>
+          </section>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <nav class="f5-navbar" id="mainNav" aria-label="Primary" data-f5-guard="settings-form">
+    <div class="f5-navbar__prompt" role="group" aria-label="Unsaved changes">
+      <span class="f5-navbar__prompt-icon" aria-hidden="true"><span class="f5-icon">edit_note</span></span>
+      <p class="f5-navbar__prompt-text"><strong><span data-f5-unsaved-count>1</span> unsaved</strong><span class="f5-long"> change<span data-f5-plural>s</span></span></p>
+      <button type="reset" form="settings-form" class="f5-btn f5-btn--ghost">Discard</button>
+      <button type="submit" form="settings-form" class="f5-btn f5-btn--primary">
+        <span class="f5-btn__icon"><span class="f5-icon" aria-hidden="true">check</span></span>
+        <span class="f5-btn__label">Save</span>
+      </button>
+    </div>
+    <button type="button" class="f5-navbar__item" data-view="control" aria-current="page">
+      <span class="f5-navbar__label">Control</span>
+      <span class="f5-icon" aria-hidden="true">home</span>
+    </button>
+    <button type="button" class="f5-navbar__item" data-view="activity">
+      <span class="f5-navbar__label">Activity</span>
+      <span class="f5-icon" aria-hidden="true">history</span>
+    </button>
+    <button type="button" class="f5-navbar__item" data-view="settings">
+      <span class="f5-navbar__label">Settings</span>
+      <span class="f5-icon" aria-hidden="true">settings</span>
+    </button>
+  </nav>
+</body>
+</html>
